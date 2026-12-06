@@ -190,6 +190,9 @@ up = [ "Up", "Ctrl+p" ]
 [location]
 auto_locate = true
 
+[lockscreen]
+transition = [ "zoom" ]
+
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
@@ -283,6 +286,7 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@HDMI-A-1
 
 [nightlight]
 enabled = true
+force = true
 temperature_night = 3500
 
 [osd]
@@ -297,7 +301,7 @@ enabled = [ "rylos/syncthing" ]
 [shell]
 app_icon_color = "on_surface_variant"
 avatar_path = "/home/nihilc/Pictures/Wallpapers/gifs/reze-eye.gif"
-corner_radius_scale = 0.60000000894069672
+corner_radius_scale = 0.6000000089406967
 input_borders = false
 polkit_agent = true
 
@@ -360,20 +364,24 @@ wallpaper_scheme = "m3-content"
     builtin_ids = [ "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "qt" ]
     enable_community_templates = false
 
-[wallpaper.default]
-path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
+[wallpaper]
+transition = [ "zoom" ]
+transition_on_startup = true
 
-[wallpaper.last]
-path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
+    [wallpaper.default]
+    path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
 
-[wallpaper.monitors.HDMI-A-1]
-path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
+    [wallpaper.last]
+    path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
 
-[[wallpaper.favorite]]
-custom_palette = "Vague"
-palette_source = "custom"
-path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
-theme_mode = "dark"
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
+
+    [[wallpaper.favorite]]
+    custom_palette = "Vague"
+    palette_source = "custom"
+    path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
+    theme_mode = "dark"
 
 [widget.active_window]
 display = "text_only"
