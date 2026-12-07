@@ -3,7 +3,8 @@ return {
   version = "1.*",
   config = function()
     require("typst-preview").setup({
-      open_cmd = "flatpak run app.zen_browser.zen %s -P typst-preview > /dev/null 2>&1",
+      open_cmd = "~/Applications/Helium --app=%s",
+      -- open_cmd = "flatpak run app.zen_browser.zen %s -P typst-preview > /dev/null 2>&1",
       -- dependencies_bin = { tinymist = "tinymist" },
     })
 
