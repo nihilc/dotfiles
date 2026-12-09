@@ -1,4 +1,3 @@
 require("full-border"):setup({
-  type = ui.Border.PLAIN
+  set = "plain"
 })
-require("starship"):setup()

@@ -1,14 +1,9 @@
 [[plugin.deps]]
 use = "yazi-rs/plugins:full-border"
-rev = "38efe09"
-hash = "7b625412411be411153886894d9acaf"
-
-[[plugin.deps]]
-use = "Rolv-Apneseth/starship"
-rev = "159eaba"
-hash = "7de446280b1ba8c49ffd86dbc24bbbe6"
+rev = "bebf713"
+hash = "17ebde15c4349f90aedbc45984b98db2"
 
 [[flavor.deps]]
 use = "vague-theme/vague"
-rev = "e96fa7b"
-hash = "63e18ea1efd285060c7290c19be16eae"
+rev = "b44fd1d"
+hash = "2fdf904deffebf9c60b10d9c3f877f38"
