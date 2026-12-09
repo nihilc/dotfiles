@@ -70,7 +70,7 @@ There are something like `card1-eDP-1` and `card1-HDMI-A-1` the `eDP-X` is the i
 
 To disable the display in systemd-boot, edit `/boot/loader/entries/<entry-date>_linux.conf` and append in options `video=eDP-1:d`
 
-### Disable integrated display in gdm and hyprland
+### Disable integrated display in hyprland, gdm and sddm
 
 - For hyprland just
 
@@ -78,7 +78,13 @@ To disable the display in systemd-boot, edit `/boot/loader/entries/<entry-date>_
   hl.monitor({ output = "eDP-1", disabled = true })
   ```
 
-- For GDM first start gnome and configure the display to disable the integrated monitor, then copy the monitors.xml file `sh sudo cp ~/.config/monitors.xml /etc/xdg/monitors.xml`
+- For gdm first start gnome and configure the display to disable the integrated monitor, then copy the monitors.xml file `sh sudo cp ~/.config/monitors.xml /etc/xdg/monitors.xml`
+
+- For sddm (X11) install `xorg-xrandr` and add to `/usr/share/sddm/scripts/Xsetup` the following line
+
+  ```
+  xrandr --output eDP-1 --off --output HDMI-A-1 --auto --primary
+  ```
 
 ### Fix gtk3 theme for legacy apps
 
@@ -129,7 +135,6 @@ create `~/.config/gtk-4.0/settings.ini` and set
 gtk-application-prefer-dark-theme=true
 gtk-decoration-layout=:
 ```
-
 
 ### Zen-browser
 
