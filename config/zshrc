@@ -1,70 +1,85 @@
-# Load .profile if exists
-if [ -f "${HOME}/.profile" ];then
-  source "${HOME}/.profile"
-fi
+# load ~/.profile
+[ -f "${HOME}/.profile" ] && source "${HOME}/.profile"
 
-# Zinit
+# zinit
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
-if [ ! -d "$ZINIT_HOME" ]; then
-  mkdir -p "$(dirname $ZINIT_HOME)"
-  git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
-fi
+[ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
+[ ! -d $ZINIT_HOME/.git ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 source "${ZINIT_HOME}/zinit.zsh"
 
-# Plugins
+# plugins
 zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
 zinit light zsh-users/zsh-autosuggestions
+zinit light jeffreytse/zsh-vi-mode
 zinit light Aloxaf/fzf-tab
 
-# Options
+# prompt
+zinit ice compile'(pure|async).zsh' pick'async.zsh' src'pure.zsh'
+zinit light sindresorhus/pure
+
+# options
+setopt append_history
+setopt share_history
+setopt hist_ignore_space
+setopt hist_ignore_dups
+setopt hist_ignore_all_dups
+setopt hist_expire_dups_first
+setopt hist_find_no_dups
+setopt hist_save_no_dups
+setopt hist_reduce_blanks
+setopt inc_append_history
+setopt no_beep
+
+# history
+[ ! -d "${XDG_STATE_HOME}/zsh" ] && mkdir -p "${XDG_STATE_HOME}/zsh"
+HISTFILE="${XDG_STATE_HOME}/zsh/history"
+HISTSIZE=5000
+SAVEHIST=5000
+HISTDUP=erase
+
+# completion
+command -v dircolors >/dev/null 2>&1 && eval "$(dircolors -b)"
+[ ! -d "$XDG_CACHE_HOME/zsh" ] && mkdir -p $XDG_CACHE_HOME/zsh
 autoload -U compinit && compinit -d "${XDG_CACHE_HOME}/zsh/zcompdump"
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always $realpath'
+zstyle ':fzf-tab:*' fzf-flags --preview-window=border-sharp
 
-# History
-HISTSIZE=5000
-HISTFILE="${XDG_STATE_HOME}/zsh/history"
-SAVEHIST=$HISTSIZE
-HISTDUP=erase
-setopt appendhistory
-setopt sharehistory
-setopt hist_ignore_dups
-setopt hist_ignore_all_dups
-setopt hist_ignore_space
-setopt hist_save_no_dups
-setopt hist_find_no_dups
-
-# Keymaps
-bindkey -e
-bindkey '^p' history-search-backward
-bindkey '^n' history-search-forward
-
-# Alias
-alias ls='ls -Fvh --color=auto --group-directories-first'
+# alias
+alias ls='eza --group-directories-first'
 alias la='ls -A'
 alias lls='ls -l'
 alias lla='ls -lA'
-alias tree='tree -C --dirsfirst'
-alias dir='dir --color=auto'
-alias grep='grep --color=auto'
+alias tree='eza --tree --group-directories-first'
+alias cat='bat'
+alias grep='rg --color=auto'
 alias rm="rm -i"
 alias du="du -h"
+alias df="df -h"
 alias wget='wget --hsts-file="$XDG_DATA_HOME/wget-hsts"'
-function y() {
-	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-	yazi "$@" --cwd-file="$tmp"
-	IFS= read -r -d '' cwd < "$tmp"
-	[ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
-	rm -f -- "$tmp"
-}
-alias nvim-test="NVIM_APPNAME=nvim-test nvim"
 
-# Autocmd
-eval "$(fzf --zsh)"
-eval "$(starship init zsh)"
-eval "$(zoxide init --cmd=cd zsh)"
-fastfetch
-# PF_INFO="ascii title os host wm uptime memory disk" pfetch
+function y() {
+	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+	command rm -f -- "$tmp"
+}
+
+# keymaps
+function zvm_after_init() {
+  bindkey -M viins '^P' history-beginning-search-backward
+  bindkey -M viins '^N' history-beginning-search-forward
+}
+
+# init
+function my_init() {
+  export FZF_DEFAULT_OPTS='--layout=reverse'
+  eval "$(fzf --zsh)"
+  eval "$(zoxide init --cmd=cd zsh)"
+  fastfetch
+}
+zvm_after_init_commands+=(my_init)
