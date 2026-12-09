@@ -18,7 +18,7 @@ return {
       -- Languages
       "lua_ls",
       "bashls",
-      "gopls",
+      -- "gopls",
       -- Math
       "tinymist",
       -- Web
