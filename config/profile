@@ -31,3 +31,7 @@ export NPM_CONFIG_TMP="$XDG_RUNTIME_DIR"/npm
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 export GTK2_RC_FILES="$XDG_CONFIG_HOME/gtk-2.0/gtkrc"
 export GNUPGHOME="$XDG_DATA_HOME/gnupg"
+
+# Theme
+export THEME=vague
+export BAT_THEME=$THEME
