@@ -26,6 +26,9 @@ return {
       "jsonls",
       "html",
       "cssls",
+      -- Config
+      "tombi",
+      "yamlls",
     })
 
     vim.diagnostic.config({
