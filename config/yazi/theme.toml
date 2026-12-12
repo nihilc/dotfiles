@@ -1,11 +1,225 @@
-[flavor]
-dark = "vague"
+[mgr]
+border_symbol = "│"
+border_style = { fg = "cyan" }
 
-[indicator]
-padding   = { open = "▐", close = "▌" }
+syntect_theme = "~/.config/yazi/flavors/vague.yazi/tmtheme.xml"
+
 [tabs]
+active = { fg = "black", bg = "cyan", bold = true }
+inactive = { fg = "cyan", bg = "black" }
+
 sep_inner = { open = "", close = "" }
 sep_outer = { open = "", close = "" }
+
+[mode]
+normal_main = { fg = "black", bg = "cyan", bold = true }
+normal_alt = { fg = "cyan", bg = "black" }
+
+select_main = { fg = "black", bg = "green", bold = true }
+select_alt = { fg = "green", bg = "black" }
+
+unset_main = { fg = "black", bg = "white", bold = true }
+unset_alt = { fg = "white", bg = "black" }
+
+[indicator]
+parent = { reversed = true }
+current = { reversed = true }
+preview = { reversed = true }
+padding = { open = "▐", close = "▌" }
+
 [status]
-sep_left  = { open = "", close = "" }
-sep_right = { open = "", close= "" }
+sep_left = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+[notify]
+title_info = { fg = "green" }
+title_warn = { fg = "yellow" }
+title_error = { fg = "red" }
+
+icon_info = ""
+icon_warn = ""
+icon_error = ""
+
+[filetype]
+rules = [
+  # Media
+  { mime = "**/image/*", fg = "cyan" },
+  { mime = "**/{audio,video}/*", fg = "magenta" },
+  # Archives
+  { mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "lightred" },
+  # Documents
+  { mime = "**/application/{pdf,doc,rtf}", fg = "lightyellow" },
+  # Virtual file system
+  { mime = "vfs/{absent,stale}", fg = "lightblack" },
+  # Special file
+  { url = "*", is = "orphan", fg = "red" },
+  { url = "*", is = "exec", fg = "green" },
+  # Dummy file
+  { url = "*", is = "dummy", bg = "red", fg = "white" },
+  { url = "*/", is = "dummy", bg = "red", fg = "white" },
+  # Fallback
+  { url = "*/", fg = "blue" },
+  { url = "*", fg = "reset" },
+]
+
+[icon]
+dirs = [
+  { name = ".config", text = "", fg = "lightblue" },  # nf-seti-config
+  { name = ".ssh", text = "󰌆", fg = "lightblue" },  # nf-md-key
+  { name = ".git", text = "", fg = "lightyellow" },  # nf-fa-git_square
+  { name = ".github", text = "", fg = "lightyellow" },  # nf-fa-github_square
+  { name = "Apps", text = "", fg = "lightred" },  # nf-fa-cube
+  { name = "Data", text = "", fg = "lightred" },  # nf-fa-archive
+  { name = "Desktop", text = "󰇄", fg = "lightred" },  # nf-md-desktop_mac
+  { name = "Documents", text = "󱔗", fg = "lightred" },  # nf-md-file_document_multiple
+  { name = "Downloads", text = "", fg = "lightred" },  # nf-fa-download
+  { name = "Music", text = "󰌳", fg = "lightred" },  # nf-md-music_box_multiple
+  { name = "Pictures", text = "󰋹", fg = "lightred" },  # nf-md-image_multiple
+  { name = "Projects", text = "󰳐", fg = "lightred" },  # nf-md-source_repository_multiple
+  { name = "Videos", text = "󰴙", fg = "lightred" },  # nf-md-play_box_multiple
+]
+
+files = []
+
+exts = [
+  # Images
+  { name = "jpg", text = "󰋩", fg = "cyan" },  # nf-md-image
+  { name = "jpeg", text = "󰋩", fg = "cyan" },
+  { name = "png", text = "󰋩", fg = "cyan" },
+  { name = "gif", text = "󰋩", fg = "cyan" },
+  { name = "webp", text = "󰋩", fg = "cyan" },
+  { name = "svg", text = "󰋩", fg = "cyan" },
+  { name = "bmp", text = "󰋩", fg = "cyan" },
+  { name = "ico", text = "󰋩", fg = "cyan" },
+  { name = "tiff", text = "󰋩", fg = "cyan" },
+  { name = "avif", text = "󰋩", fg = "cyan" },
+  # Audio
+  { name = "mp3", text = "󰎆", fg = "magenta" },  # nf-md-music_circle
+  { name = "flac", text = "󰎆", fg = "magenta" },
+  { name = "wav", text = "󰎆", fg = "magenta" },
+  { name = "ogg", text = "󰎆", fg = "magenta" },
+  { name = "opus", text = "󰎆", fg = "magenta" },
+  { name = "m4a", text = "󰎆", fg = "magenta" },
+  { name = "aac", text = "󰎆", fg = "magenta" },
+  # Video
+  { name = "mp4", text = "󰐌", fg = "magenta" },  # nf-md-play_circle
+  { name = "mkv", text = "󰐌", fg = "magenta" },
+  { name = "webm", text = "󰐌", fg = "magenta" },
+  { name = "avi", text = "󰐌", fg = "magenta" },
+  { name = "mov", text = "󰐌", fg = "magenta" },
+  { name = "flv", text = "󰐌", fg = "magenta" },
+  { name = "wmv", text = "󰐌", fg = "magenta" },
+  # Archives
+  { name = "zip", text = "󰗄", fg = "lightred" },  # nf-md-zip_box
+  { name = "rar", text = "󰗄", fg = "lightred" },
+  { name = "7z", text = "󰗄", fg = "lightred" },
+  { name = "tar", text = "󰗄", fg = "lightred" },
+  { name = "gz", text = "󰗄", fg = "lightred" },
+  { name = "xz", text = "󰗄", fg = "lightred" },
+  { name = "zst", text = "󰗄", fg = "lightred" },
+  { name = "bz2", text = "󰗄", fg = "lightred" },
+  { name = "lzma", text = "󰗄", fg = "lightred" },
+  { name = "tgz", text = "󰗄", fg = "lightred" },
+  { name = "iso", text = "", fg = "lightred" },  # nf-fae-disco
+  # Office
+  { name = "doc", text = "󰈬", fg = "lightcyan" },  # nf-md-file_word
+  { name = "docx", text = "󰈬", fg = "lightcyan" },
+  { name = "odt", text = "󰈬", fg = "lightcyan" },
+  { name = "ppt", text = "󰈧", fg = "lightyellow" },  # nf-md-file_powerpoint
+  { name = "pptx", text = "󰈧", fg = "lightyellow" },
+  { name = "odp", text = "󰈧", fg = "lightyellow" },
+  { name = "xls", text = "󰈛", fg = "lightgreen" },  # nf-md-file_excel
+  { name = "xlsx", text = "󰈛", fg = "lightgreen" },
+  { name = "ods", text = "󰈛", fg = "lightgreen" },
+  { name = "csv", text = "󰈕", fg = "white" },  # nf-md-chart
+  { name = "txt", text = "󰈙", fg = "white" },  # nf-md-file_document
+  { name = "odg", text = "󰈙", fg = "lightgreen" },
+  { name = "odf", text = "󰈙", fg = "lightgreen" },
+  { name = "pdf", text = "󰈙", fg = "lightyellow" },
+  { name = "rtf", text = "󰈙", fg = "lightyellow" },
+  { name = "epub", text = "󰂺", fg = "blue" },  # nf-md-book
+  { name = "ttf", text = "", fg = "white" },  # nf-seti-font
+  { name = "oft", text = "", fg = "white" },
+  { name = "woff2", text = "", fg = "white" },
+  # markdown, latex & typst
+  { name = "md", text = "", fg = "yellow" },  # nf-seti-markdown
+  { name = "tex", text = "", fg = "cyan" },  # nf-seti-tex
+  { name = "sty", text = "", fg = "cyan" },
+  { name = "cls", text = "", fg = "cyan" },
+  { name = "typ", text = "", fg = "cyan" },  # nf-linux-typst
+  { name = "bib", text = "󱉟", fg = "yellow" },  # nf-md-bookshelf
+  # programming
+  { name = "html", text = "", fg = "lightred" },  # nf-seti-html
+  { name = "css", text = "", fg = "lightblue" },  # nf-seti-css
+  { name = "scss", text = "", fg = "lightblue" },  # nf-seti-css
+  { name = "js", text = "", fg = "yellow" },  # nf-seti-javascript
+  { name = "mjs", text = "", fg = "yellow" },
+  { name = "cjs", text = "", fg = "yellow" },
+  { name = "ts", text = "", fg = "blue" },  # nf-seti-typescript
+  { name = "jsx", text = "", fg = "cyan" },  # nf-seti-react
+  { name = "tsx", text = "", fg = "cyan" },
+  { name = "json", text = "", fg = "lightblack" },  # nf-seti-json
+  { name = "jsonc", text = "", fg = "lightblack" },  # nf-seti-json
+  { name = "c", text = "", fg = "blue" },  # nf-seti-c
+  { name = "cpp", text = "", fg = "blue" },  # nf-seti-cpp
+  { name = "cc", text = "", fg = "blue" },
+  { name = "cxx", text = "", fg = "blue" },
+  { name = "cs", text = "", fg = "blue" },  # nf-seti-c_sharp
+  { name = "h", text = "", fg = "cyan" },  # nf-seti-css
+  { name = "hpp", text = "", fg = "cyan" },
+  { name = "hxx", text = "", fg = "cyan" },
+  { name = "lua", text = "", fg = "blue" },  # nf-seti-lua
+  { name = "luac", text = "", fg = "blue" },
+  { name = "luau", text = "", fg = "blue" },
+  { name = "py", text = "", fg = "yellow" },  # nf-seti-python
+  { name = "pyc", text = "", fg = "lightyellow" },
+  { name = "pyd", text = "", fg = "lightyellow" },
+  { name = "pyi", text = "", fg = "lightyellow" },
+  { name = "pyo", text = "", fg = "lightyellow" },
+  { name = "go", text = "", fg = "cyan" },  # nf-seti-go
+  { name = "mod", text = "", fg = "lightcyan" },
+  { name = "sum", text = "", fg = "lightcyan" },
+  { name = "rs", text = "", fg = "lightred" },  # nf-seti-rust
+  { name = "sh", text = "", fg = "lightgreen" },  # nf-oct-terminal
+  { name = "bash", text = "", fg = "lightgreen" },
+  { name = "zsh", text = "", fg = "lightgreen" },
+  { name = "fish", text = "", fg = "lightgreen" },
+  { name = "cmake", text = "", fg = "cyan" },  # nf-seti-make
+  { name = "mk", text = "", fg = "cyan" },
+  { name = "just", text = "", fg = "cyan" },
+  { name = "lock", text = "󰌆", fg = "lightblack" },  # nf-md-key
+  { name = "db", text = "", fg = "cyan" },  # nf-seti-db
+  { name = "sql", text = "", fg = "cyan" },
+  { name = "sqlite", text = "", fg = "cyan" },
+  { name = "sqlite3", text = "", fg = "cyan" },
+  # config
+  { name = "conf", text = "", fg = "lightblue" },  # nf-seti-config
+  { name = "cfg", text = "", fg = "lightblue" },
+  { name = "ini", text = "", fg = "lightblue" },
+  { name = "toml", text = "", fg = "lightmagenta" },  # nf-seti-toml
+  { name = "yaml", text = "", fg = "lightmagenta" },  # nf-seti-yml
+  { name = "yml", text = "", fg = "lightmagenta" },
+  { name = "xml", text = "", fg = "lightmagenta" },  # nf-seti-html
+  { name = "env", text = "󰌆", fg = "yellow" },  # nf-md-key
+]
+
+conds = [
+  # directories by state
+  { if = "dir & hovered", text = "", fg = "lightblue" },  # nf-fa-folder_open
+  { if = "dir & hidden", text = "", fg = "lightblue" },  # nf-fa-folder
+  { if = "dir & link", text = "", fg = "lightyellow" },
+  { if = "dir", text = "", fg = "lightred" },
+  # links
+  { if = "orphan", text = "", fg = "lightblack" },  # nf-oct-unlink
+  { if = "link", text = "", fg = "lightblack" },  # nf-oct-file_symlink_file
+  { if = "exec", text = "", fg = "green" },  # nf-fa-cube
+  # special files
+  { if = "block", text = "", fg = "yellow" },
+  { if = "char", text = "", fg = "yellow" },
+  { if = "fifo", text = "", fg = "yellow" },
+  { if = "sock", text = "", fg = "yellow" },
+  { if = "sticky", text = "", fg = "yellow" },
+  { if = "dummy", text = "", fg = "red" },
+  # Fallback
+  { if = "!dir", text = "󰈔", fg = "reset" },  # nf-md-file
+]
