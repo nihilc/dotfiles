@@ -13,15 +13,6 @@ and the restar the firewall
 sudo ufw reload
 ```
 
-### zsh compdump and history
-
-I configure zsh to store history in `$XDG_STATE_HOME/zsh/history` but the directory don't exists by default so you need to create it, exact case for zcompdump in `$XDG_CACHE_HOME/zsh/zcompdump`
-
-```bash
-mkdir -p $XDG_STATE_HOME/zsh
-mkdir -p $XDG_CACHE_HOME/zsh
-```
-
 ### Enable ssh-agent start on session
 
 Create `~/.config/systemd/user/ssh-agent.service`
