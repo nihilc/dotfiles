@@ -314,5 +314,23 @@ hl.window_rule({ workspace = "special:2", match = { class = "com.obsproject.Stud
 hl.window_rule({ workspace = "3", match = { class = "steam" } })
 hl.window_rule({ workspace = "4", match = { class = "vesktop" } })
 
+-- force bitwarden popup to open floating
+hl.on("window.title", function(w)
+	local prefix = "Bitwarden"
+	if w.title:sub(1, #prefix) == prefix then
+		local monitor = hl.get_active_monitor()
+		if monitor == nil then
+			return
+		end
+
+		local win = { width = 480, height = 600 }
+		local pos = { x = monitor.width - win.width - 40, y = (monitor.height - win.height) / 2 }
+
+		hl.dispatch(hl.dsp.window.float({ action = "enable", window = w }))
+		hl.dispatch(hl.dsp.window.resize({ x = win.width, y = win.height, relative = false, window = w }))
+		hl.dispatch(hl.dsp.window.move({ x = pos.x, y = pos.y, relative = false, window = w }))
+	end
+end)
+
 -- For Noctalia Color templates
 require("noctalia").apply_theme()
