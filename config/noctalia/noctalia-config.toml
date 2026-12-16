@@ -311,6 +311,7 @@ show_label = false
 [widget.media]
 capsule = false
 hide_album_art = true
+hide_when_no_media = true
 title_scroll = "while_playing"
 
 [widget.network]
