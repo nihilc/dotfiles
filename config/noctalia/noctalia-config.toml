@@ -1,11 +1,9 @@
 [bar.default]
 capsule = true
-capsule_radius = 8
-end = [ "group:g6", "group:g7", "bar_2", "group:g8" ]
-margin_ends = 240
-radius = 8
-start = [ "group:g3", "group:g2" ]
-widget_spacing = 8
+end = [ "media", "group:g1", "group:g2", "group:g3" ]
+font_family = "Inter"
+margin_ends = 200
+start = [ "workspaces", "active_window" ]
 
     [[bar.default.capsule_group]]
     accordion = false
@@ -14,18 +12,7 @@ widget_spacing = 8
     enabled = true
     fill = "surface_container"
     id = "g1"
-    members = [ "audio_visualizer", "media" ]
-    opacity = 1.0
-    padding = 6.0
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_container"
-    id = "g2"
-    members = [ "workspaces", "active_window" ]
+    members = [ "input_volume", "volume", "recorder" ]
     opacity = 1.0
     padding = 6.0
 
@@ -36,7 +23,7 @@ widget_spacing = 8
     enabled = true
     fill = "surface_container"
     id = "g3"
-    members = [ "control-center", "session" ]
+    members = [ "tray", "notifications" ]
     opacity = 1.0
     padding = 6.0
 
@@ -46,157 +33,50 @@ widget_spacing = 8
     border_width = 1.0
     enabled = true
     fill = "surface_container"
-    id = "g4"
-    members = [ "input_volume", "volume", "bluetooth", "network", "bar" ]
+    id = "g2"
+    members = [ "bluetooth", "network", "bar" ]
     opacity = 1.0
     padding = 6.0
 
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_container"
-    id = "g5"
-    members = [ "tray", "caffeine", "notifications" ]
-    opacity = 1.0
-    padding = 6.0
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_container"
-    id = "g6"
-    members = [ "audio_visualizer", "media" ]
-    opacity = 1.0
-    padding = 6.0
-    radius = 8.0
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_container"
-    id = "g7"
-    members = [ "input_volume", "volume", "bluetooth", "network" ]
-    opacity = 1.0
-    padding = 6.0
-    radius = 8.0
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_container"
-    id = "g8"
-    members = [ "tray", "caffeine", "notifications" ]
-    opacity = 1.0
-    padding = 6.0
-    radius = 8.0
-
-[calendar]
+[bluetooth]
+connect_when_enabled = true
+connection_notifications = true
 
 [control_center]
-hidden_tabs = [ "monitor" ]
-
-    [control_center.calendar]
-    show_events_card = false
-
-    [[control_center.shortcuts]]
-    type = "wifi"
-
-    [[control_center.shortcuts]]
-    type = "bluetooth"
-
-    [[control_center.shortcuts]]
-    type = "nightlight"
-
-    [[control_center.shortcuts]]
-    type = "power_profile"
-
-    [[control_center.shortcuts]]
-    type = "caffeine"
-
-    [[control_center.shortcuts]]
-    type = "notification"
+sidebar_section = "none"
 
 [desktop_widgets]
 enabled = false
 schema_version = 2
-widget_order = [
-    "desktop-widget-0000000000000001",
-    "desktop-widget-0000000000000002",
-    "desktop-widget-0000000000000003",
-    "desktop-widget-0000000000000004"
-]
+widget_order = []
 
     [desktop_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
 
-    [desktop_widgets.widget.desktop-widget-0000000000000001]
-    box_height = 0.0
-    box_width = 0.0
-    cx = 960.0
-    cy = 540.0
-    output = "HDMI-A-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "clock"
+    [desktop_widgets.widget]
 
-    [desktop_widgets.widget.desktop-widget-0000000000000002]
-    box_height = 0.0
-    box_width = 0.0
-    cx = 1524.0
-    cy = 799.0
-    output = "HDMI-A-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "calendar"
-
-    [desktop_widgets.widget.desktop-widget-0000000000000003]
-    box_height = 0.0
-    box_width = 0.0
-    cx = 192.0
-    cy = 982.0
-    output = "HDMI-A-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "media_player"
-
-    [desktop_widgets.widget.desktop-widget-0000000000000004]
-    box_height = 0.0
-    box_width = 0.0
-    cx = 384.0
-    cy = 462.0
-    output = "HDMI-A-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "weather"
+[dock]
+inactive_opacity = 0.7999999821186066
 
 [keybinds]
 down = [ "Down", "Ctrl+n" ]
 up = [ "Up", "Ctrl+p" ]
+validate = [ "Return", "space", "Ctrl+y" ]
 
 [location]
 auto_locate = true
 
-[lockscreen]
-transition = [ "zoom" ]
-
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
+widget_order = [
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@WL-1",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-login-box@FALLBACK"
+]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -226,6 +106,8 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@HDMI-A-1
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -253,6 +135,37 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@HDMI-A-1
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 472.0
+    cy = 325.0
+    output = "WL-1"
+    placement_height = 507.0
+    placement_width = 944.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -280,6 +193,8 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@HDMI-A-1
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -287,35 +202,43 @@ widget_order = [ "lockscreen-login-box@FALLBACK", "lockscreen-login-box@HDMI-A-1
 [nightlight]
 enabled = true
 force = true
-temperature_night = 3500
+temperature_night = 4500
 
 [osd]
 position = "bottom_center"
+position_vertical = "bottom_center"
 
-[plugin_settings."rylos/syncthing"]
-panel_open_near_click = false
+[plugin_settings."noctalia/screen_recorder"]
+audio_source = "both"
 
 [plugins]
-enabled = [ "rylos/syncthing" ]
+enabled = [ "rylos/syncthing", "noctalia/screen_recorder" ]
 
 [shell]
-app_icon_color = "on_surface_variant"
-avatar_path = "/home/nihilc/Pictures/Wallpapers/gifs/reze-eye.gif"
+avatar_path = "/home/nihilc/Pictures/profile_photo.jpg"
+button_borders = false
+card_borders = false
 corner_radius_scale = 0.6000000089406967
-input_borders = false
+date_format = "%Y/%m/%d"
+font_family = "Inter"
+panel_anchor_bar = "default"
 polkit_agent = true
+show_close_buttons = false
 
     [shell.launcher]
-    categories = false
-    compact = true
-
-    [shell.mpris]
-    blacklist = [ "firefox" ]
+    category_icons_only = true
+    layout = "simple"
+    pinned = [ "helium", "dev.noctalia.luciole", "com.github.th-ch.youtube-music", "org.localsend.localsend_app", "steam" ]
+    show_app_origin_indicator = false
 
     [shell.panel]
     clipboard_placement = "attached"
     launcher_placement = "attached"
-    launcher_position = "top_center"
+    polkit_placement = "attached"
+    wallpaper_show_names = false
+
+    [shell.screenshot]
+    annotate = true
 
     [[shell.session.actions]]
     action = "lock"
@@ -353,20 +276,16 @@ polkit_agent = true
     variant = "destructive"
 
 [theme]
-builtin = "Ayu"
-community_palette = "Alpenglow"
+builtin = "Kanagawa"
 custom_palette = "Vague"
-mode = "dark"
 source = "custom"
-wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "qt" ]
-    enable_community_templates = false
+    builtin_ids = [ "gtk3", "gtk4", "hyprland", "kcolorscheme", "luciole", "qt" ]
 
 [wallpaper]
-transition = [ "zoom" ]
-transition_on_startup = true
+directory = "/home/nihilc/Pictures/Wallpapers/anime"
+transition = [ "crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe", "zoom" ]
 
     [wallpaper.default]
     path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
@@ -374,44 +293,25 @@ transition_on_startup = true
     [wallpaper.last]
     path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
 
-    [wallpaper.monitors.HDMI-A-1]
-    path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
-
-    [[wallpaper.favorite]]
-    custom_palette = "Vague"
-    palette_source = "custom"
-    path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
-    theme_mode = "dark"
-
 [widget.active_window]
+capsule = false
 display = "text_only"
-min_length = 10
 title_scroll = "on_hover"
 
-[widget.audio_visualizer]
-color_2 = "secondary"
-interactive = false
-mirrored = false
-show_when_idle = true
-
 [widget.bar]
-type = "rylos/syncthing:bar"
-
-[widget.bar_2]
+show_glyph = false
 type = "rylos/syncthing:bar"
 
 [widget.clock]
-tooltip_format = "{:%a %d %b %H:%M}"
-
-[widget.control-center]
-glyph = "navigation-filled"
+capsule = false
 
 [widget.input_volume]
 show_label = false
 
 [widget.media]
+capsule = false
 hide_album_art = true
-title_scroll = "on_hover"
+title_scroll = "while_playing"
 
 [widget.network]
 show_label = false
@@ -419,8 +319,14 @@ show_label = false
     [widget.network.actions]
     right = "none"
 
+[widget.recorder]
+type = "noctalia/screen_recorder:recorder"
+
 [widget.tray]
 drawer = true
 
 [widget.volume]
 show_label = false
+
+[widget.workspaces]
+capsule = false
