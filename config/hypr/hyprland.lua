@@ -16,14 +16,14 @@ hl.monitor({ output = "eDP-1", disabled = true })
 ---- MY PROGRAMS ----
 ---------------------
 
-local ipc = "noctalia msg "
-local menu = ipc .. "panel-toggle launcher"
-local clipboard = ipc .. "panel-toggle clipboard"
-local colorpicker = "hyprpicker | wl-copy"
 local terminal = "foot"
 local fileManagerGui = "luciole"
 local fileManagerTui = terminal .. " -e yazi"
-local screenshot = "hyprshot -o ~/Pictures/Screenshots -f screenshot-$(date +'%F-%H%M%S').png"
+
+local ipc = "noctalia msg "
+local menu = ipc .. "panel-toggle launcher"
+local clipboard = ipc .. "panel-toggle clipboard"
+local colorpicker = ipc .. "color-pick"
 
 -------------------
 ---- AUTOSTART ----
@@ -188,9 +188,9 @@ hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(fileManagerTui))
 -- Utilities
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(colorpicker))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(clipboard))
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(screenshot .. " -m region"))
-hl.bind(mainMod .. " + CTRL + P", hl.dsp.exec_cmd(screenshot .. " -m window"))
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(screenshot .. " -m output -m active"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
+hl.bind(mainMod .. " + CTRL + P", hl.dsp.exec_cmd(ipc .. "screenshot-window"))
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
 
 -- Windows
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
