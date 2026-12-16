@@ -137,3 +137,16 @@ zen.theme.content-element-separation = 0
 ```
 
 if for some razon Zen is using a white theme because of gtk theming configuration just right click on side bar, edit theme, and click on the moon on top of the popup
+
+### Exclude Helium Browser from MPRIS Without Affecting Pear Desktop
+
+Both **Helium Browser** and **Pear Desktop** are Chromium-based and expose identical generic instance names on D-Bus (`chromium.instance<PID>`). When a media module filters strictly by instance name rather than `DesktopEntry`, blacklisting `chromium` blocks both applications.
+
+Disable MPRIS exposure directly inside the browser so only Pear Desktop registers a `chromium.instance<PID>` instance:
+
+1. Open the browser and go to `helium://flags` (or `chrome://flags`).
+2. Search for **Hardware Media Key Handling**.
+3. Change its value from *Default* to **Disabled**.
+4. Restart the browser.
+
+*(Optional)* If the flag is hidden from the UI, append `--disable-features=HardwareMediaKeyHandling` to the `Exec=` line of the browser's `.desktop` file inside `~/.local/share/applications/`.
