@@ -1,0 +1,27 @@
+schema_version = 1
+
+[browser]
+always_show_tab_bar = false
+corner_radius_scale = 0.6
+expandable_folders = true
+remember_folder_views = true
+show_network = false
+show_new_folder_button = false
+show_sidebar = true
+show_sidebar_button = false
+sidebar_width = 160
+terminal_command = "foot"
+toolbar_order = [
+    "sidebar",
+    "back",
+    "forward",
+    "parent",
+    "location",
+    "search",
+    "new_folder",
+    "empty_trash",
+    "view",
+    "sort",
+    "operations",
+    "menu"
+]
