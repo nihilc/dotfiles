@@ -68,6 +68,9 @@ validate = [ "Return", "space", "Ctrl+y" ]
 [location]
 auto_locate = true
 
+[lockscreen]
+transition = [ "crt" ]
+
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
@@ -285,12 +288,15 @@ source = "custom"
 
 [wallpaper]
 directory = "/home/nihilc/Pictures/Wallpapers/anime"
-transition = [ "crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe", "zoom" ]
+transition = [ "zoom" ]
 
     [wallpaper.default]
     path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
 
     [wallpaper.last]
+    path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
     path = "/home/nihilc/Pictures/Wallpapers/anime/reze-demon.jpg"
 
 [widget.active_window]

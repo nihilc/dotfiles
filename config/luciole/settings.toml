@@ -1,15 +1,25 @@
 schema_version = 1
 
 [browser]
+accessed_column_width = 156
 always_show_tab_bar = false
 corner_radius_scale = 0.6
+created_column_width = 156
 expandable_folders = true
+group_column_width = 128
+items_column_width = 96
+location_column_width = 260
+modified_column_width = 156
+name_column_width = 355
+owner_column_width = 128
+permissions_column_width = 112
 remember_folder_views = true
 show_network = false
 show_new_folder_button = false
 show_sidebar = true
 show_sidebar_button = false
 sidebar_width = 160
+size_column_width = 118
 terminal_command = "foot"
 toolbar_order = [
     "sidebar",
@@ -25,3 +35,4 @@ toolbar_order = [
     "operations",
     "menu"
 ]
+type_column_width = 152
