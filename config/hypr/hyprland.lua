@@ -309,6 +309,12 @@ hl.window_rule({
 	size = { 400, 600 },
 })
 
+hl.window_rule({
+	name = "dont-share-special-workspace",
+	match = { workspace = "special:2" },
+	no_screen_share = true,
+})
+
 hl.window_rule({ workspace = "special:1", match = { class = ".*youtube-music" } })
 hl.window_rule({ workspace = "special:2", match = { class = "com.obsproject.Studio" } })
 hl.window_rule({ workspace = "3", match = { class = "steam" } })
