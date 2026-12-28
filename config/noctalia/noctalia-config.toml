@@ -2,7 +2,7 @@
 capsule = true
 end = [ "media", "group:g1", "group:g2", "group:g3" ]
 font_family = "Inter"
-margin_ends = 200
+margin_ends = 300
 start = [ "workspaces", "active_window" ]
 
     [[bar.default.capsule_group]]
